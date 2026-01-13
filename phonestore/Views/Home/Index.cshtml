@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="py-5">
+    <div class="row align-items-center g-4">
+        <!-- Hero -->
+        <div class="col-lg-7">
+            <div class="p-4 p-md-5 rounded-4 border bg-white shadow-sm">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill border mb-3">
+                    <span class="badge bg-primary">PhoneStore</span>
+                    <span class="text-muted small">Online Phone Shop</span>
+                </div>
+
+                <h1 class="display-6 fw-bold mb-3">
+                    A simple, clean phone shop with a smooth checkout experience
+                </h1>
+
+                <p class="lead text-muted mb-4">
+                    PhoneStore provides a searchable phone catalog, a shopping cart, and a checkout flow that records sales.
+                    Admin users can manage products and view sales reports.
+                </p>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a class="btn btn-primary btn-lg" asp-controller="Shop" asp-action="Index">
+                        Browse Phones
+                    </a>
+                    <a class="btn btn-outline-secondary btn-lg" asp-controller="Cart" asp-action="Index">
+                        View Cart
+                    </a>
+
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <a class="btn btn-outline-dark btn-lg" asp-area="Identity" asp-page="/Account/Manage/Index">
+                            My Account
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-dark btn-lg" asp-area="Identity" asp-page="/Account/Login">
+                            Sign In
+                        </a>
+                    }
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <span class="badge text-bg-light border">Fast Search</span>
+                    <span class="badge text-bg-light border">Cart & Checkout</span>
+                    <span class="badge text-bg-light border">Order Tracking</span>
+                    <span class="badge text-bg-light border">Admin Management</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="col-lg-5">
+            <div class="d-grid gap-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-2">Purpose</h5>
+                        <p class="text-muted mb-0">
+                            This website demonstrates a complete MVC e-commerce flow: product listing, search, cart, checkout,
+                            and an admin area for managing inventory and reviewing sales summaries.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3">What you can do</h5>
+
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="rounded-3 border bg-light px-3 py-2 fw-bold">01</div>
+                            <div>
+                                <div class="fw-semibold">Browse & Search</div>
+                                <div class="text-muted small">Find phones by name or brand in seconds.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-3 mb-3">
+                            <div class="rounded-3 border bg-light px-3 py-2 fw-bold">02</div>
+                            <div>
+                                <div class="fw-semibold">Add to Cart & Checkout</div>
+                                <div class="text-muted small">Select quantities and place an order securely.</div>
+                            </div>
+                        </div>

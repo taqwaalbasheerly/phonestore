@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Reports";
+    var topProducts = ViewBag.TopProducts as IEnumerable<dynamic>;
+    var recentOrders = ViewBag.RecentOrders as IEnumerable<phonestore.Models.Order>;
+}
+
+<div class="py-4">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+        <div>
+            <h1 class="display-6 mb-1">Sales Reports</h1>
+            <div class="text-muted">Admin dashboard (orders + revenue)</div>
+        </div>
+        <div class="text-end">
+            <div class="fs-4 fw-semibold">@(((decimal)ViewBag.TotalRevenue).ToString("0.00")) LYD</div>
+            <div class="text-muted">Total revenue • @ViewBag.TotalOrders orders</div>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Top products</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Phone</th>
+                                    <th class="text-end">Qty</th>
+                                    <th class="text-end">Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (topProducts == null || !topProducts.Any())
+                                {
+                                    <tr><td colspan="3" class="text-muted">No sales yet.</td></tr>
+                                }
+                                else
+                                {
+                                    @foreach (var p in topProducts)
+                                    {
+                                        <tr>
+                                            <td>@p.PhoneName</td>
+                                            <td class="text-end">@p.Quantity</td>
+                                            <td class="text-end">@((decimal)p.Revenue).ToString("0.00")</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Recent orders</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (recentOrders == null || !recentOrders.Any())
+                                {
+                                    <tr><td colspan="3" class="text-muted">No orders yet.</td></tr>
+                                }
+                                else
+                                {
+                                    @foreach (var o in recentOrders)
+                                    {
+                                        <tr>
+                                            <td>@o.Id</td>
+                                            <td>@o.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                            <td class="text-end">@o.TotalAmount.ToString("0.00")</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

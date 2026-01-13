@@ -1,0 +1,38 @@
+@model phonestore.Models.Phone
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="py-4">
+    <a class="text-decoration-none" asp-action="Index">← Back to shop</a>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+            <h2 class="mb-1">@Model.Name</h2>
+            <div class="text-muted">@Model.Brand</div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between flex-wrap gap-3">
+                <div>
+                    <div class="fs-4 fw-semibold">@Model.Price.ToString("0.00") LYD</div>
+                    <div class="text-muted">Stock: @Model.Stock</div>
+                </div>
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2 align-items-center">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="number" name="qty" min="1" max="50" value="1" class="form-control" style="width:110px;" />
+                    <button class="btn btn-primary" type="submit" @(Model.Stock <= 0 ? "disabled" : "")>Add</button>
+                </form>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <div class="mt-4">
+                    <h5>Description</h5>
+                    <p class="mb-0">@Model.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
